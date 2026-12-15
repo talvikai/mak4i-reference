@@ -17,7 +17,7 @@
 # follow the remediation thresholds in SECURITY.md.
 FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
 
-FROM python:3.14.8-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+FROM python:3.15.3-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 # Kept in step with pyproject.toml by scripts/check_release_consistency.py.
 LABEL org.opencontainers.image.title="MAK4I Reference MCP server" \
