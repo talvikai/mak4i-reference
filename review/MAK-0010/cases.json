@@ -1,0 +1,200 @@
+[
+  {
+    "id": "legacy",
+    "od": [
+      1,
+      3,
+      4,
+      5,
+      13,
+      16,
+      17,
+      19
+    ],
+    "input": {
+      "source": "0.3",
+      "target": "0.4",
+      "artifact": "synthetic-source-artifact-v1",
+      "content": "org_old / prj_old",
+      "modes": [
+        "preserve",
+        "rehome"
+      ]
+    },
+    "expect": "Keep literal text, IDs, provenance and links. Compare project digest and independent histories. Rehome changes scope and derived conflicts with mapping."
+  },
+  {
+    "id": "modern",
+    "od": [
+      3,
+      4,
+      19
+    ],
+    "input": {
+      "source": "0.4",
+      "target": "0.4",
+      "artifact": "art_00000000-0000-4000-8000-000000000001",
+      "modes": [
+        "preserve",
+        "rehome"
+      ]
+    },
+    "expect": "Same invariants as legacy. Obtain approved v0.4 generator before execution."
+  },
+  {
+    "id": "scope",
+    "od": [
+      6
+    ],
+    "input": {
+      "pending": [
+        "A/p:resolution",
+        "A/q:feed"
+      ],
+      "writers": [
+        "A/p",
+        "A/q",
+        "A:grant",
+        "B/r"
+      ]
+    },
+    "expect": "Drain p for project, all A including shared mutations for organization. Block new in-scope writes, retain reads and B progress."
+  },
+  {
+    "id": "race",
+    "od": [
+      2,
+      7,
+      14
+    ],
+    "input": {
+      "after_precheck": [
+        "project created",
+        "resolution ID already archived",
+        "owner revoked",
+        "space exhausted"
+      ]
+    },
+    "expect": "Run separately. Reject before freeze, no destination change. Collision returns identity_unavailable to owner, restricted detail to operator."
+  },
+  {
+    "id": "roles",
+    "od": [
+      12,
+      18
+    ],
+    "input": {
+      "cli": [
+        "owner",
+        "operator",
+        "project admin",
+        "member",
+        "agent"
+      ]
+    },
+    "expect": "Only authenticated organization owner may export. Test import separately."
+  },
+  {
+    "id": "audit",
+    "od": [
+      11,
+      16
+    ],
+    "input": {
+      "events": [
+        [
+          "p",
+          "owner",
+          "2001-01-01T00:00:00Z"
+        ],
+        [
+          "p",
+          "foreign",
+          "MIXED_CANARY"
+        ],
+        [
+          null,
+          "global",
+          "AUTH_CANARY"
+        ]
+      ],
+      "feed": {
+        "pruned": 3,
+        "abandoned": [
+          5
+        ]
+      }
+    },
+    "expect": "Archive authorized history read-only with actor/time. No canary disclosure or project.imported. Block unresolved completeness."
+  },
+  {
+    "id": "access",
+    "od": [
+      8
+    ],
+    "input": {
+      "client": "synthetic-registered",
+      "cimd": "https://example.invalid/client",
+      "token_hash": "NEVER_COPY",
+      "policy": "deny"
+    },
+    "expect": "No verifier, registration or grant. Preserve restrictions and CIMD identity."
+  },
+  {
+    "id": "trust",
+    "od": [
+      9,
+      10
+    ],
+    "input": {
+      "variants": [
+        "invalid signature",
+        "unsigned without proof",
+        "untrusted with proof but strict policy",
+        "shared plaintext"
+      ]
+    },
+    "expect": "Reject each. Test encrypted custody and cleanup on failure."
+  },
+  {
+    "id": "fault",
+    "od": [
+      15
+    ],
+    "input": {
+      "interrupt": [
+        "second artifact",
+        "after commit",
+        "after first destination edit"
+      ]
+    },
+    "expect": "Clean isolated staging only. Archive committed scope, retain edits, audit rollback and prevent dual writes."
+  },
+  {
+    "id": "tamper",
+    "od": [
+      16
+    ],
+    "input": {
+      "mutate": [
+        "one content byte",
+        "missing version",
+        "missing grant",
+        "missing audit row",
+        "changed resolution actor"
+      ]
+    },
+    "expect": "Each independently blocks success and records failure even if knowledge digest unaffected."
+  },
+  {
+    "id": "review",
+    "od": [
+      20
+    ],
+    "input": {
+      "contract": "pending",
+      "owner_implementation_approval": false
+    },
+    "expect": "Planning gate only. No implementation, merge, release or live run."
+  }
+]
